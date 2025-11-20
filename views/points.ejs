@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGMI Points Table</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body class="bg-[#0A0A0A] text-white overflow-hidden h-screen">
+<div class="h-screen flex flex-col overflow-hidden px-4 lg:px-8">
+    <h1 class="text-lg lg:text-xl font-bold text-center py-1 lg:py-2 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent flex-shrink-0">
+        POINTS TABLE
+    </h1>
+    
+    <div id="tableContainer" class="flex-1 overflow-y-auto custom-scrollbar flex flex-col min-h-0">
+        <div id="pointsTable" class="flex flex-col gap-0.5">
+            <!-- Teams will be dynamically loaded here -->
+            <div class="text-center text-gray-400 py-4">Loading teams...</div>
+        </div>
+    </div>
+</div>
+
+<script src="/client.js"></script>
+<script>
+// Initialize Socket.io
+const socket = io();
+let teams = [];
+
+// Load initial teams
+fetch('/api/teams')
+    .then(res => {
+        if (!res.ok) {
+            throw new Error(`Failed to load teams: ${res.status}`);
+        }
+        return res.json();
+    })
+    .then(data => {
+        teams = data || [];
+        console.log('Teams loaded:', teams.length, teams);
+        // Wait for DOM to be ready
+        setTimeout(() => {
+            renderPointsTable();
+        }, 100);
+    })
+    .catch(error => {
+        console.error('Error loading teams:', error);
+        const container = document.getElementById('pointsTable');
+        if (container) {
+            container.innerHTML = '<div class="text-center text-red-400 py-4 text-sm">Error loading teams. Please refresh the page.</div>';
+        }
+    });
+
+// Listen for updates
+socket.on('teamsUpdated', (updatedTeams) => {
+    teams = updatedTeams;
+    renderPointsTable();
+});
+
+function renderPointsTable() {
+    const container = document.getElementById('pointsTable');
+    const tableContainer = document.getElementById('tableContainer');
+    
+    if (!container || !tableContainer) {
+        console.error('Container elements not found');
+        return;
+    }
+    
+    if (!teams || teams.length === 0) {
+        container.innerHTML = '<div class="text-center text-gray-400 py-4 text-sm">No teams added yet</div>';
+        return;
+    }
+
+    // Calculate row height based on container and number of teams
+    const containerHeight = tableContainer.clientHeight || window.innerHeight - 100;
+    const gapSize = 2; // gap-0.5 = 2px
+    const gapTotal = (teams.length - 1) * gapSize;
+    const minRowHeight = 40;
+    const maxRowHeight = 80;
+    
+    // Calculate optimal row height, but allow scrolling if needed
+    const calculatedRowHeight = Math.floor((containerHeight - gapTotal) / teams.length);
+    const rowHeight = Math.max(minRowHeight, Math.min(maxRowHeight, calculatedRowHeight));
+    
+    container.innerHTML = teams.map((team, index) => {
+        const rank = team.placement || (index + 1);
+        const glowClass = rank <= 3 ? 'top-' + rank + '-glow' : '';
+        const statusBadge = team.isEliminated 
+            ? `<span class="px-1.5 py-0.5 rounded text-[9px] lg:text-[10px] bg-red-500/20 text-red-400 border border-red-500/30">ELIMINATED AT #${rank}</span>`
+            : '<span class="px-1.5 py-0.5 rounded text-[9px] lg:text-[10px] bg-green-500/20 text-green-400 border border-green-500/30">ALIVE</span>';
+        
+        return `
+            <div class="team-card ${glowClass} bg-gray-900/50 backdrop-blur-sm border border-cyan-500/20 rounded px-3 lg:px-4 hover:border-cyan-500/50 transition-all duration-300 flex items-center justify-between" style="min-height: ${rowHeight}px; height: ${rowHeight}px;">
+                <div class="flex items-center gap-2 lg:gap-3 flex-1 min-w-0">
+                    <div class="rank-badge text-xs lg:text-sm font-bold text-cyan-400 w-8 lg:w-10 text-center flex-shrink-0">
+                        #${rank}
+                    </div>
+                    <div class="flex items-center gap-2 flex-1 min-w-0">
+                        <div class="text-white font-semibold text-[11px] lg:text-xs truncate">${team.name || 'Unknown'}</div>
+                        <div class="flex-shrink-0">${statusBadge}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 lg:gap-4 flex-shrink-0">
+                    <div class="text-center">
+                        <div class="text-gray-500 text-[9px] lg:text-[10px] leading-none">Place</div>
+                        <div class="text-purple-400 font-bold text-xs lg:text-sm leading-tight">${team.placementPoints || 0}</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-gray-500 text-[9px] lg:text-[10px] leading-none">Kills</div>
+                        <div class="text-yellow-400 font-bold text-xs lg:text-sm leading-tight">${team.kills || 0}</div>
+                    </div>
+                    <div class="text-center border-l border-cyan-500/20 pl-3 lg:pl-4">
+                        <div class="text-gray-500 text-[9px] lg:text-[10px] leading-none">Total</div>
+                        <div class="text-cyan-400 font-bold text-xs lg:text-sm leading-tight">${team.totalPoints || 0}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// Recalculate on window resize with debounce
+let resizeTimeout;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+        if (teams && teams.length > 0) {
+            renderPointsTable();
+        }
+    }, 100);
+});
+
+// Also recalculate when page becomes visible
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && teams && teams.length > 0) {
+        setTimeout(() => renderPointsTable(), 100);
+    }
+});
+</script>
+</body>
+</html>

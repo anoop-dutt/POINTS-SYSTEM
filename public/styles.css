@@ -1,0 +1,155 @@
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(6, 182, 212, 0.1);
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(6, 182, 212, 0.5);
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.7);
+}
+
+/* Transparent background for OBS overlays */
+.transparent-bg {
+    background: transparent !important;
+}
+
+/* Glow effects for top 3 teams */
+.top-1-glow {
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 
+                0 0 20px rgba(6, 182, 212, 0.3),
+                0 0 30px rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.6) !important;
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.top-2-glow {
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4), 
+                0 0 15px rgba(168, 85, 247, 0.2);
+    border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+.top-3-glow {
+    box-shadow: 0 0 6px rgba(236, 72, 153, 0.3), 
+                0 0 12px rgba(236, 72, 153, 0.15);
+    border-color: rgba(236, 72, 153, 0.4) !important;
+}
+
+/* Pulse animation for 1st place */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 
+                    0 0 20px rgba(6, 182, 212, 0.3),
+                    0 0 30px rgba(6, 182, 212, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(6, 182, 212, 0.7), 
+                    0 0 25px rgba(6, 182, 212, 0.5),
+                    0 0 35px rgba(6, 182, 212, 0.2);
+    }
+}
+
+/* Shimmer effect for team cards */
+.team-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(6, 182, 212, 0.1),
+        transparent
+    );
+    transition: left 0.5s;
+}
+
+.team-card:hover::before {
+    left: 100%;
+}
+
+/* Rank badge animations */
+.rank-badge {
+    text-shadow: 0 0 10px currentColor;
+    transition: transform 0.3s;
+}
+
+.team-card:hover .rank-badge {
+    transform: scale(1.1);
+}
+
+/* Fade in animation for updates */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.team-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Gradient text animations */
+@keyframes gradient-shift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.bg-gradient-to-r {
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* Disable text selection for OBS */
+.no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .team-card {
+        font-size: 0.9rem;
+    }
+    
+    .rank-badge {
+        font-size: 1.5rem;
+    }
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+

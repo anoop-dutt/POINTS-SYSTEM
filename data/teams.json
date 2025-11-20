@@ -1,0 +1,90 @@
+[
+  {
+    "id": 11,
+    "name": "Nightfury",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 12,
+    "name": "4SD",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 13,
+    "name": "Four Peggers",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 14,
+    "name": "ThunderXstream",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 15,
+    "name": "GeForce",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 16,
+    "name": "Cyber Night",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 17,
+    "name": "Over Power",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  },
+  {
+    "id": 18,
+    "name": "Mercy for None",
+    "kills": 0,
+    "isEliminated": false,
+    "placement": null,
+    "placementPoints": 0,
+    "killPoints": 0,
+    "totalPoints": 0,
+    "eliminatedAt": null
+  }
+]
